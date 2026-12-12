@@ -394,7 +394,7 @@ function EditProductModal({
             type="number"
             value={form.costKnown === false ? '' : form.importPrice}
             onChange={(e) => { update('importPrice', Number(e.target.value)); update('costKnown', e.target.value !== ''); }}
-            hint={form.costKnown === false ? 'Chưa biết; không dùng giá bán lẻ làm giá nhập.' : undefined}
+            hint={form.costKnown === false ? 'Chưa cập nhật giá nhập thực tế.' : undefined}
           />
           <TextField
             label="Giá bán"
@@ -430,7 +430,7 @@ function EditProductModal({
         </div>
 
         <div className="rounded-xl border border-honey-300/70 bg-honey-100/50 p-3 text-xs leading-relaxed text-honey-800">
-          {costKnown ? <>Biên lợi nhuận: <strong>{formatPercent(margin, 1)}</strong> · Lãi/đơn vị: <strong>{formatVND(form.price - form.importPrice)}</strong></> : <strong>Giá vốn chưa biết · Không tính biên lợi nhuận</strong>}
+          {costKnown ? <>Biên lợi nhuận: <strong>{formatPercent(margin, 1)}</strong> · Lãi/đơn vị: <strong>{formatVND(form.price - form.importPrice)}</strong></> : <strong>Chưa cập nhật giá vốn · Không tính biên lợi nhuận</strong>}
           {form.price > marketAverage(form) && (
             <span className="ml-1 block font-semibold">⚠ Giá bán đang cao hơn giá chợ trung bình.</span>
           )}

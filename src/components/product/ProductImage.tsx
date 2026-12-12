@@ -9,7 +9,6 @@ interface ProductImageProps {
   className?: string;
   imgClassName?: string;
   priority?: boolean;
-  showIllustration?: boolean;
 }
 
 /** Bảng màu minh họa theo nhóm sản phẩm */
@@ -35,7 +34,6 @@ export function ProductImage({
   className,
   imgClassName,
   priority = false,
-  showIllustration = true,
 }: ProductImageProps) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -54,7 +52,7 @@ export function ProductImage({
       className={cn('relative overflow-hidden bg-forest-50', className)}
       role={showPhoto ? undefined : 'img'}
       aria-label={showPhoto ? undefined : alt}
-      title={showPhoto ? undefined : showIllustration ? `${alt} (ảnh minh họa)` : alt}
+      title={showPhoto ? undefined : `${alt} (ảnh minh họa)`}
     >
       {showPhoto ? (
         <>
@@ -69,15 +67,13 @@ export function ProductImage({
             className={cn('h-full w-full object-cover transition-opacity duration-300', loaded ? 'opacity-100' : 'opacity-0', imgClassName)}
           />
         </>
-      ) : showIllustration ? (
-        <Illustration uid={uid} palette={palette} categoryId={categoryId} variant={variant} alt={alt} />
       ) : (
-        <div className="grid h-full w-full place-items-center bg-stone-100 px-4 text-center text-xs text-ink/55">Ảnh thực địa chưa có trong nguồn khảo sát</div>
-      )}
-{!showPhoto && showIllustration && (
-        <span className="pointer-events-none absolute bottom-2 right-2 rounded-full bg-white/70 px-2 py-0.5 text-[9px] font-medium tracking-wide text-ink/50">
-          Ảnh minh họa
-        </span>
+        <>
+          <Illustration uid={uid} palette={palette} categoryId={categoryId} variant={variant} alt={alt} />
+          <span className="pointer-events-none absolute bottom-2 right-2 rounded-full bg-white/70 px-2 py-0.5 text-[9px] font-medium tracking-wide text-ink/50">
+            Ảnh minh họa
+          </span>
+        </>
       )}
     </div>
   );

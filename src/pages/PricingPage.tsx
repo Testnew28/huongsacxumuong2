@@ -20,7 +20,7 @@ import type { FinanceLine } from '@/lib/finance';
 export function PricingPage() {
   usePageMeta(
     'Khảo sát giá & Dự toán doanh thu (M) | Hương Sắc Xứ Mường',
-    'Bảng giá và dự toán sản phẩm, gồm benchmark bán lẻ tham khảo, tổng kết tài chính tự động, xuất Excel/CSV và in PDF.',
+    'Bảng giá khảo sát tại các chợ Hòa Bình và dự toán doanh thu – lợi nhuận tự động, xuất Excel/CSV và in PDF.',
   );
   const { products, settings, loading } = useStore();
   const { push } = useToast();
@@ -44,7 +44,6 @@ export function PricingPage() {
   const costCount = useCountUp(summary.cost ?? 0, 1200, inView);
   const grossCount = useCountUp(summary.gross ?? 0, 1200, inView);
   const netCount = useCountUp(summary.net ?? 0, 1200, inView);
-  const savingCount = useCountUp(summary.avgSaving * 100, 1200, inView);
   const qtyCount = useCountUp(summary.plannedQty, 1200, inView);
 
   const highPrice = lines.filter((l) => l.marketAvg > 0 && l.product.price > l.marketAvg);
@@ -67,14 +66,14 @@ export function PricingPage() {
         l.product.price,
         l.product.stock,
         l.revenue,
-        l.cost ?? 'Chưa biết',
+        l.cost ?? 'Chưa cập nhật',
         l.gross ?? 'Chưa tính',
         `${(l.saving * 100).toFixed(2)}%`,
       ]),
       [],
-      ['TỔNG CỘNG', '', '', '', '', '', '', '', '', '', '', summary.plannedQty, summary.revenue, summary.cost ?? 'Chưa biết', summary.gross ?? 'Chưa tính', `${(summary.avgSaving * 100).toFixed(2)}%`],
+      ['TỔNG CỘNG', '', '', '', '', '', '', '', '', '', '', summary.plannedQty, summary.revenue, summary.cost ?? 'Chưa cập nhật', summary.gross ?? 'Chưa tính', `${(summary.avgSaving * 100).toFixed(2)}%`],
       ['Chi phí vận chuyển & đóng gói', settings.shippingCost],
-      ['Lợi nhuận ròng', summary.net ?? 'Chưa tính: có giá vốn chưa biết'],
+      ['Lợi nhuận ròng', summary.net ?? 'Chưa tính'],
       ['Tỷ suất lợi nhuận ròng', `${(summary.netMargin * 100).toFixed(2)}%`],
     ];
     exportCsv(`du-toan-huong-sac-xu-muong-${new Date().toISOString().slice(0, 10)}.csv`, rows);
@@ -98,7 +97,9 @@ export function PricingPage() {
             Khảo sát giá &amp; Dự toán doanh thu
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink/70 sm:text-[15px]">
-            Sản phẩm bổ sung dùng mốc benchmark retailer, không phải khảo sát thị trường Hòa Bình. Giá nhập chưa biết không được tính như chi phí bằng 0.
+            Đối chiếu trực tiếp giá khảo sát thực tế tại các chợ Hòa Bình (Phương Lâm, Nghĩa Phương, Đồng Tiến…) với
+            giá thu mua tận gốc và giá bán ưu đãi tại hội chợ. Toàn bộ doanh thu, vốn nhập và lợi nhuận được tính tự
+            động theo thời gian thực.
           </p>
           <div className="no-print mt-5 flex flex-wrap items-center gap-2">
             <Button variant="forest" onClick={handleExport}>
@@ -169,8 +170,8 @@ export function PricingPage() {
         {/* Tổng kết tài chính – đếm số khi cuộn tới */}
         <section ref={inViewRef} className="mb-8 grid min-w-0 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           <SummaryCard label="Doanh thu dự toán" value={formatVND(revenueCount)} tone="forest" hint={`${formatNumber(qtyCount)} sản phẩm`} />
-          <SummaryCard label="Vốn nhập hàng" value={summary.cost === null ? 'Chưa biết' : formatVND(costCount)} tone="wood" hint="Giá vốn chưa biết không được tính bằng 0" />
-          <SummaryCard label="Lợi nhuận gộp" value={summary.gross === null ? 'Chưa tính' : formatVND(grossCount)} tone="honey" hint="Doanh thu − vốn đã biết" />
+          <SummaryCard label="Vốn nhập hàng" value={summary.cost === null ? 'Chưa cập nhật' : formatVND(costCount)} tone="wood" hint="Tổng vốn thu mua tận gốc dự kiến" />
+          <SummaryCard label="Lợi nhuận gộp" value={summary.gross === null ? 'Chưa tính' : formatVND(grossCount)} tone="honey" hint="Doanh thu dự toán − vốn nhập hàng" />
           <SummaryCard
             label="Lợi nhuận ròng"
             value={summary.net === null ? 'Chưa tính' : formatVND(netCount)}
@@ -294,6 +295,9 @@ export function PricingPage() {
                 {visibleLines.map((l, i) => {
                   const idx = lines.indexOf(l) + 1;
                   const saving = savingRatio(l.product);
+                  const subtitle = [l.product.district || l.product.marketLocation, l.product.ethnicities.join(', ')]
+                    .filter(Boolean)
+                    .join(' · ');
                   return (
                     <tr key={l.product.id} className={`${i % 2 ? 'bg-cream/40' : 'bg-rice'} transition-colors duration-150 hover:bg-honey-100/45 print:transition-none`}>
                       <td className="admin-td text-ink/65">{idx}</td>
@@ -306,9 +310,7 @@ export function PricingPage() {
                         >
                           {l.product.name}
                         </button>
-                        <span className="mt-0.5 block text-[11px] text-ink/65">
-                          {l.product.district} · {l.product.ethnicities.join(', ')}
-                        </span>
+                        {subtitle && <span className="mt-0.5 block text-[11px] text-ink/65">{subtitle}</span>}
                       </td>
                       <td className="admin-td whitespace-nowrap text-ink/70">{l.product.unit}</td>
                       <td className="admin-td whitespace-nowrap text-right text-ink/70">
@@ -357,7 +359,7 @@ export function PricingPage() {
                     LỢI NHUẬN RÒNG DỰ KIẾN · Tỷ suất {formatPercent(summary.netMargin, 2)}
                   </td>
                   <td className="admin-td whitespace-nowrap text-right text-base font-extrabold !text-honey-200" colSpan={2}>
-                    {summary.net === null ? 'Chưa tính: giá vốn chưa biết' : formatVND(summary.net)}
+                    {summary.net === null ? 'Chưa tính' : formatVND(summary.net)}
                   </td>
                   <td className="admin-td" />
                 </tr>
@@ -388,10 +390,24 @@ export function PricingPage() {
                   <div className="rounded-lg bg-cream p-3"><dt className="text-xs text-ink/65">Giá chợ trung bình</dt><dd className="mt-1 font-semibold">{formatVND(line.marketAvg)}</dd></div>
                   <div className="rounded-lg bg-cream p-3"><dt className="text-xs text-ink/65">Giá bán hội chợ</dt><dd className="mt-1 font-semibold">{formatVND(line.product.price)}</dd></div>
                   <div className="rounded-lg bg-cream p-3"><dt className="text-xs text-ink/65">Chênh lệch so với TB</dt><dd className={`mt-1 font-semibold ${difference <= 0 ? 'text-forest-700' : 'text-honey-700'}`}>{difference > 0 ? '+' : ''}{formatVND(difference)}</dd></div>
-                  <div className="rounded-lg bg-cream p-3"><dt className="text-xs text-ink/65">Tỷ lệ chênh lệch so với TB</dt><dd className="mt-1 font-semibold">{differencePercent === null ? 'Không xác định (giá TB bằng 0)' : `${differencePercent > 0 ? '+' : ''}${formatPercent(differencePercent / 100, 2)}`}</dd></div>
+                  <div className="rounded-lg bg-cream p-3"><dt className="text-xs text-ink/65">Tỷ lệ chênh lệch so với TB</dt><dd className="mt-1 font-semibold">{differencePercent === null ? 'Không xác định' : `${differencePercent > 0 ? '+' : ''}${formatPercent(differencePercent / 100, 2)}`}</dd></div>
                   <div className="rounded-lg bg-cream p-3"><dt className="text-xs text-ink/65">Vị trí trong khảo sát</dt><dd className="mt-1 font-semibold">{position}</dd></div>
                 </dl>
-                {line.product.benchmarkNote ? <><p className="mt-3 text-xs leading-relaxed text-honey-800">{line.product.benchmarkNote}</p><div className="mt-2 space-y-1">{line.product.priceSources?.map((source) => <p key={source.url} className="text-xs"><a href={source.url} target="_blank" rel="noreferrer" className="font-semibold text-forest-700 underline">{source.seller}</a> · {formatVND(source.packPrice)} / {source.packSize}{source.listPrice ? ` (niêm yết ${formatVND(source.listPrice)})` : ""} · ${source.observedAt}{source.stockNote ? ` · ${source.stockNote}` : ""}</p>)}</div><p className="mt-2 text-xs text-ink/70">Giá nhập chưa biết; không tính biên lợi nhuận.</p></> : <p className="mt-3 text-xs leading-relaxed text-ink/70">So sánh mô tả mức giá theo số liệu khảo sát, không kết luận nguyên nhân tạo nên chênh lệch.</p>}
+                {line.product.marketLocation && (
+                  <p className="mt-3 text-xs text-ink/70">
+                    Điểm khảo sát: <strong className="text-forest-800">{line.product.marketLocation}</strong>
+                  </p>
+                )}
+                {line.product.lyDoReHon && line.product.lyDoReHon.length > 0 && (
+                  <div className="mt-3 border-t border-wood-300/30 pt-3">
+                    <p className="text-xs font-semibold text-forest-800">Lý do tối ưu chi phí tại hội chợ</p>
+                    <ul className="mt-1 list-disc space-y-1 pl-4 text-xs leading-relaxed text-ink/70">
+                      {line.product.lyDoReHon.map((r) => (
+                        <li key={r}>{r}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </Modal>
             </div>
           );

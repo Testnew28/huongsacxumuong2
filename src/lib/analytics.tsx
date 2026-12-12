@@ -46,6 +46,7 @@ function readLocalTraffic(): LocalTraffic {
     return {};
   }
 }
+
 export function AnalyticsTracker() {
   const { pathname } = useLocation();
   const [consent, setConsent] = useState<Consent>(() => {
@@ -94,7 +95,7 @@ export function AnalyticsTracker() {
   );
 }
 
-export type TrafficSummary = { pageviews: number; uniqueVisitors: number; pageviewsToday: number; uniqueVisitorsToday: number; source: 'Supabase' | 'Thiết bị này (local)' };
+export type TrafficSummary = { pageviews: number; uniqueVisitors: number; pageviewsToday: number; uniqueVisitorsToday: number; source: 'Hệ thống trực tuyến' | 'Thiết bị hiện tại' };
 
 export async function getTrafficSummary(): Promise<TrafficSummary> {
   if (hasSupabase && supabase) {
@@ -102,12 +103,12 @@ export async function getTrafficSummary(): Promise<TrafficSummary> {
       const { data, error } = await supabase.rpc('get_traffic_summary');
       if (!error) {
         const row = data?.[0] || {};
-        return { pageviews: Number(row.pageviews || 0), uniqueVisitors: Number(row.unique_visitors || 0), pageviewsToday: Number(row.pageviews_today || 0), uniqueVisitorsToday: Number(row.unique_visitors_today || 0), source: 'Supabase' };
+        return { pageviews: Number(row.pageviews || 0), uniqueVisitors: Number(row.unique_visitors || 0), pageviewsToday: Number(row.pageviews_today || 0), uniqueVisitorsToday: Number(row.unique_visitors_today || 0), source: 'Hệ thống trực tuyến' };
       }
     } catch { /* Fall back to device-local data. */ }
   }
   const all = readLocalTraffic();
   const today = all[new Date().toISOString().slice(0, 10)] || { views: 0, visitors: [] };
   const visitors = new Set(Object.values(all).flatMap((row) => row.visitors));
-  return { pageviews: Object.values(all).reduce((sum, row) => sum + row.views, 0), uniqueVisitors: visitors.size, pageviewsToday: today.views, uniqueVisitorsToday: today.visitors.length, source: 'Thiết bị này (local)' };
+  return { pageviews: Object.values(all).reduce((sum, row) => sum + row.views, 0), uniqueVisitors: visitors.size, pageviewsToday: today.views, uniqueVisitorsToday: today.visitors.length, source: 'Thiết bị hiện tại' };
 }

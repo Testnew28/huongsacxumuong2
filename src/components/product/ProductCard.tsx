@@ -55,7 +55,6 @@ export function ProductCard({ product, onOpen, highlight }: ProductCardProps) {
             alt={product.imageAlt || `Ảnh sản phẩm ${product.name}`}
             categoryId={product.categoryId}
             seed={product.id + product.name}
-            showIllustration={!product.benchmarkNote || Boolean(product.imageUrl)}
             className="aspect-[4/3] w-full"
             imgClassName="product-photo"
           />
@@ -88,7 +87,7 @@ export function ProductCard({ product, onOpen, highlight }: ProductCardProps) {
             </button>
           </h3>
           <p className="mt-0.5 line-clamp-1 break-words text-[11px] text-ink/60">
-            {product.marketLocation || shortAddress(product.district, product.commune)} · {product.unit}
+            {shortAddress(product.district, product.commune) || product.marketLocation} · {product.unit}
           </p>
         </div>
 
@@ -96,19 +95,18 @@ export function ProductCard({ product, onOpen, highlight }: ProductCardProps) {
 
         <div className="mt-auto">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            {product.benchmarkNote && <span className="text-[10px] font-semibold text-amber-800">Giá tham khảo tạm tính</span>}
             <span className="price-tag break-words text-base font-extrabold text-cam-600 sm:text-lg">{formatVND(product.price)}</span>
-            {!product.benchmarkNote && marketAvg > 0 && (
+            {marketAvg > 0 && (
               <span className="text-[11px] text-ink/60 line-through">{formatVND(marketAvg)}</span>
             )}
           </div>
-          {product.benchmarkNote && <p className="break-words text-[11px] leading-snug text-ink/60">Khảo sát: {formatVND(product.marketMin)}–{formatVND(product.marketMax)} / {product.unit}</p>}
           <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-[11px]">
-            {!product.benchmarkNote && saving > 0.001 && (
+            {saving > 0.001 && (
               <span className="font-semibold text-forest-700">Tiết kiệm {formatPercent(saving, 1)}</span>
             )}
             <span className="min-w-0 break-words text-ink/60">
-              · {product.benchmarkNote ? `Nguồn hàng chưa xác nhận` : isPreOrder ? `Đặt trước tối đa ${available}` : `Còn ${available} ${product.unit}`}
+              {saving > 0.001 ? '· ' : ''}
+              {isPreOrder ? `Đặt trước tối đa ${available}` : `Còn ${available} ${product.unit}`}
             </span>
           </div>
         </div>

@@ -71,7 +71,7 @@ const values = SEED_PRODUCTS.map((p) =>
     num(p.importPrice),
     p.costKnown === false ? 'false' : 'true',
     q(p.imageUrl),
-     q(p.marketLocation),
+    q(p.marketLocation),
     q(p.status),
     q(p.source),
     num(p.price),
@@ -94,13 +94,13 @@ const totals = SEED_PRODUCTS.reduce(
 const fmt = (n) => n.toLocaleString('vi-VN');
 
 const sql = `-- ============================================================
--- HƯƠNG SẮC XỨ MƯỜNG – DỮ LIỆU KHẢO SÁT ${SEED_PRODUCTS.length} SẢN PHẨM
+-- HƯƠNG SẮC XỨ MƯỜNG – DỮ LIỆU CHÍNH THỨC ${SEED_PRODUCTS.length} SẢN PHẨM
 -- Sinh tự động từ src/data/products.ts – KHÔNG sửa tay file này.
 -- Chạy SAU khi đã chạy supabase/schema.sql.
 --
 -- Kiểm tra sau khi chạy:
 --   select count(*) from public.products where source = 'default' and status <> 'hidden'; -- ${SEED_PRODUCTS.length}
---   select sum(stock), sum(price*stock), sum(import_price*stock) from public.products;
+--   select sum(stock), sum(price*stock), sum(import_price*stock) from public.products where status <> 'hidden';
 --   → ${fmt(totals.qty)} đơn vị · doanh thu ${fmt(totals.revenue)} đ · vốn ${fmt(totals.cost)} đ
 -- ============================================================
 
@@ -109,10 +109,31 @@ update public.products set status = 'hidden' where source = 'default' and id not
 insert into public.products (${cols.join(', ')})
 values
 ${values.map((v) => `  (${v})`).join(',\n')}
-on conflict (id) do nothing;
+on conflict (id) do update set
+  name = excluded.name,
+  category_id = excluded.category_id,
+  district = excluded.district,
+  commune = excluded.commune,
+  ethnicities = excluded.ethnicities,
+  image_alt = excluded.image_alt,
+  description = excluded.description,
+  nutrition = excluded.nutrition,
+  safety = excluded.safety,
+  storage = excluded.storage,
+  unit = excluded.unit,
+  market_min = excluded.market_min,
+  market_max = excluded.market_max,
+  import_price = excluded.import_price,
+  cost_known = excluded.cost_known,
+  image_url = excluded.image_url,
+  market_location = excluded.market_location,
+  status = excluded.status,
+  price = excluded.price,
+  stock = greatest(public.products.stock, excluded.stock, public.products.sold + 50),
+  featured = excluded.featured,
+  certs = excluded.certs;
 
--- Cho phép chạy lại nhiều lần mà không nhân đôi dữ liệu.
--- Các bản ghi cũ được ẩn, không xóa; lịch sử đơn hàng được bảo toàn.
+-- Cho phép chạy lại nhiều lần để cập nhật danh mục chính thức mà vẫn giữ nguyên số đã bán và lịch sử đơn hàng.
 `;
 
 const out = path.join(root, 'supabase', 'seed.sql');

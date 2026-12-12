@@ -21,10 +21,10 @@ type SortKey = 'default' | 'price-asc' | 'price-desc' | 'name-asc' | 'saving-des
 
 export function ShopPage() {
   usePageMeta(
-    'Cửa hàng – nông sản và sản phẩm tham khảo | Hương Sắc Xứ Mường',
+    'Cửa hàng nông sản sạch Hòa Bình | Hương Sắc Xứ Mường',
     'Lọc theo nhóm, huyện, dân tộc và khoảng giá. Tìm kiếm không dấu: gõ "cam" ra Cam Cao Phong, "mang" ra Măng.',
   );
-  const { products, categories, settings, loading, reload, mode } = useStore();
+  const { products, categories, settings, loading, reload } = useStore();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [query, setQuery] = useState(searchParams.get('q') || '');
@@ -116,8 +116,9 @@ export function ShopPage() {
     setQuery('');
   }
 
-  function handleCreated(product: Product, message: string) {
+  function handleCreated(product: Product, _message: string, visible: boolean) {
     void reload().then(() => {
+      if (!visible) return;
       setNewlyCreated((prev) => [product.id, ...prev]);
       setHighlightId(product.id);
       setQuery('');
@@ -137,8 +138,6 @@ export function ShopPage() {
         }
       }, 220);
     });
-    // Nếu chưa có backend, sản phẩm đã nằm trong localStorage; reload() đọc lại
-    void message;
   }
 
   return (
@@ -349,8 +348,8 @@ export function ShopPage() {
             <div className="min-w-[220px] flex-1">
               <h2 className="text-lg">Không thấy món bạn cần?</h2>
               <p className="mt-1 text-sm leading-relaxed text-ink/70">
-                Gửi yêu cầu mặt hàng mới (chế độ A) hoặc đăng bán với tư cách gian hàng lớp/HTX (chế độ B). Sản phẩm
-                hợp lệ sẽ xuất hiện ngay trên kệ và trong biểu mẫu đặt hàng.
+                Gửi yêu cầu đặt trước mặt hàng mới hoặc đăng bán sản phẩm từ gian hàng lớp/HTX. Sản phẩm hợp lệ sẽ
+                xuất hiện ngay trên kệ và trong biểu mẫu đặt hàng.
               </p>
             </div>
             <Button variant="primary" onClick={() => setCreateOpen(true)} className="w-full sm:w-auto">
@@ -382,7 +381,6 @@ export function ShopPage() {
         settings={settings}
         onCreated={handleCreated}
       />
-      <span className="hidden">{mode}</span>
     </div>
   );
 }

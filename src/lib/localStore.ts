@@ -2,8 +2,8 @@ import { SEED_PRODUCTS } from '@/data/products';
 import type { Order, Product, Settings } from '@/types';
 import { DEFAULT_SHIPPING_COST } from './finance';
 
-// Kho dữ liệu cục bộ (localStorage) dùng khi CHƯA cấu hình Supabase.
-// Khi có Supabase, toàn bộ dữ liệu được lưu trên PostgreSQL (xem lib/repo.ts).
+// Kho dữ liệu cục bộ (localStorage) dùng khi chưa cấu hình Supabase.
+// Khi cấu hình Supabase, toàn bộ dữ liệu được đồng bộ trên PostgreSQL (xem lib/repo.ts).
 
 const KEYS = {
   products: 'hsxm:products:v1',
@@ -43,7 +43,7 @@ export function defaultSettings(): Settings {
   return {
     id: 1,
     shippingCost: DEFAULT_SHIPPING_COST,
-    pickupHours: 'Sáng 8:00–11:30 · Chiều 14:00–17:00 (ban tổ chức cập nhật theo ngày hội chợ)',
+    pickupHours: 'Sáng 8:00–11:30 · Chiều 14:00–17:00',
     pickupAddress: 'Sân trường PT DTNT THPT Hòa Bình, Phường Tân Hòa, TP. Hòa Bình',
     hotline: env.VITE_HOTLINE || '0218 3851 234',
     bankBin: env.VITE_BANK_BIN || '970422',
@@ -61,17 +61,13 @@ export function defaultSettings(): Settings {
   };
 }
 
-/** Giá bán hội chợ = 70% trung điểm khảo sát, làm tròn 1.000đ. */
-function salePriceFromMarket(marketMin: number, marketMax: number): number {
-  return Math.round((((marketMin + marketMax) / 2) * 0.7) / 1000) * 1000;
-}
-
-/** Khởi tạo dữ liệu mẫu lần đầu chạy chế độ local */
+/** Khởi tạo dữ liệu danh mục chính thức trên thiết bị */
 export function ensureLocalSeed(): void {
-  const seeded = localStorage.getItem(KEYS.seeded);
   const existing = readJSON<Product[] | null>(KEYS.products, null);
   const surveyMigrationKey = 'hsxm:catalog-migration:survey-v1';
   const saleMigrationKey = 'hsxm:catalog-migration:sale-70-v1';
+  const officialMigrationKey = 'hsxm:catalog-migration:official-v1';
+
   if (existing && !localStorage.getItem(surveyMigrationKey)) {
     const next = existing.map((p) =>
       p.source === 'default' && !p.id.startsWith('survey-') ? { ...p, status: 'hidden' as const } : p,
@@ -80,42 +76,69 @@ export function ensureLocalSeed(): void {
     writeJSON(KEYS.products, [...next, ...clone(SEED_PRODUCTS).filter((p) => !ids.has(p.id))]);
     localStorage.setItem(surveyMigrationKey, '2026-12-11');
   }
+
   if (!existing) {
     writeJSON(KEYS.products, clone(SEED_PRODUCTS));
     localStorage.setItem(surveyMigrationKey, '2026-12-11');
     localStorage.setItem(saleMigrationKey, '2026-12-12');
+    localStorage.setItem(officialMigrationKey, '2026-12-13');
     writeJSON(KEYS.settings, defaultSettings());
     writeJSON(KEYS.orders, []);
     localStorage.setItem(KEYS.seeded, new Date().toISOString());
-  }
-  // Chuyển danh mục khảo sát cũ sang bán thực tế: giá tính lại từ trung điểm
-  // marketMin/marketMax gốc nên chạy lại không bị giảm giá kép.
-  if (!localStorage.getItem(saleMigrationKey)) {
-    const current = readJSON<Product[] | null>(KEYS.products, null);
-    if (current) {
-      writeJSON(
-        KEYS.products,
-        current.map((p) => {
-          if (p.source !== 'default' || !p.id.startsWith('survey-')) return p;
-          const seed = SEED_PRODUCTS.find((item) => item.id === p.id);
-          const marketMin = Number.isFinite(p.marketMin) ? p.marketMin : seed?.marketMin;
-          const marketMax = Number.isFinite(p.marketMax) ? p.marketMax : seed?.marketMax;
-          if (marketMin === undefined || marketMax === undefined) return p;
-          const stock = Number.isFinite(p.stock) ? p.stock : 0;
-          const sold = Number.isFinite(p.sold) ? p.sold : 0;
-          return {
-            ...p,
-            price: salePriceFromMarket(marketMin, marketMax),
-            status: 'active' as const,
-            stock: Math.max(stock, sold + 50),
-            sold,
-          };
-        }),
-      );
-    }
+  } else if (!localStorage.getItem(officialMigrationKey)) {
+    const seedMap = new Map(SEED_PRODUCTS.map((item) => [item.id, item]));
+    const existingIds = new Set(existing.map((p) => p.id));
+    const upgraded = existing.map((p) => {
+      if (p.source !== 'default' || !p.id.startsWith('survey-')) return p;
+      const seed = seedMap.get(p.id);
+      if (!seed) return p;
+      const sold = Number.isFinite(p.sold) ? p.sold : 0;
+      const stock = Number.isFinite(p.stock) ? p.stock : 0;
+      return {
+        ...p,
+        name: seed.name,
+        categoryId: seed.categoryId,
+        district: seed.district,
+        commune: seed.commune,
+        ethnicities: clone(seed.ethnicities),
+        imageAlt: seed.imageAlt,
+        imageUrl: p.imageUrl || seed.imageUrl,
+        marketLocation: seed.marketLocation,
+        lyDoReHon: clone(seed.lyDoReHon),
+        description: seed.description,
+        nutrition: seed.nutrition,
+        safety: seed.safety,
+        storage: seed.storage,
+        unit: seed.unit,
+        marketMin: seed.marketMin,
+        marketMax: seed.marketMax,
+        importPrice: seed.importPrice,
+        costKnown: true,
+        price: seed.price,
+        featured: seed.featured,
+        certs: clone(seed.certs),
+        status: p.status === 'hidden' ? ('hidden' as const) : ('active' as const),
+        stock: Math.max(stock, sold + 50),
+        sold,
+      };
+    });
+    const missing = clone(SEED_PRODUCTS).filter((item) => !existingIds.has(item.id));
+    writeJSON(KEYS.products, [...upgraded, ...missing]);
     localStorage.setItem(saleMigrationKey, '2026-12-12');
+    localStorage.setItem(officialMigrationKey, '2026-12-13');
   }
-  if (!localStorage.getItem(KEYS.settings)) writeJSON(KEYS.settings, defaultSettings());
+
+  if (!localStorage.getItem(KEYS.settings)) {
+    writeJSON(KEYS.settings, defaultSettings());
+  } else {
+    const savedSettings = readJSON<Partial<Settings>>(KEYS.settings, {});
+    if (savedSettings.pickupHours && savedSettings.pickupHours.includes('(ban tổ chức cập nhật theo ngày hội chợ)')) {
+      writeJSON(KEYS.settings, {
+        ...savedSettings,
+        pickupHours: 'Sáng 8:00–11:30 · Chiều 14:00–17:00',
+      });
+    }
+  }
   if (!localStorage.getItem(KEYS.orders)) writeJSON(KEYS.orders, [] as Order[]);
 }
 

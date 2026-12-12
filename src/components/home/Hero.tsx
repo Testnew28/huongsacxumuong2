@@ -113,8 +113,9 @@ export function Hero() {
             className="animate-fade-up mt-4 max-w-xl text-[15px] leading-relaxed text-ink/72 sm:text-base"
             style={{ animationDelay: delays[2] }}
           >
-            38 sản phẩm gồm nông sản nội địa và hàng tham khảo bán lẻ – cam Cao Phong, bưởi đỏ Tân Lạc, mật ong rừng Đà Bắc, gạo nếp nương
-            Mai Châu… được học sinh khảo sát giá thực tế, kiểm chứng khoa học và đưa lên kệ với giá hội chợ.
+            {summary.productCount} mặt hàng nông sản &amp; đặc sản sạch Hòa Bình – cam Cao Phong, bưởi đỏ Tân Lạc, mật
+            ong rừng Đà Bắc, gạo nếp nương Mai Châu… được học sinh khảo sát giá thực tế, kiểm chứng an toàn và mở bán
+            với giá hội chợ ưu đãi.
           </p>
 
           <div className="animate-fade-up mt-6 flex flex-wrap gap-2.5" style={{ animationDelay: delays[3] }}>

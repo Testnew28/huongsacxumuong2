@@ -14,12 +14,11 @@ Làm đúng thứ tự 1 → 6. Thời gian ước tính: 20–30 phút.
 | Tài khoản Supabase | Miễn phí tại <https://supabase.com> |
 | (Tùy chọn) Tài khoản Vercel hoặc Netlify | Miễn phí |
 
-> Chưa muốn dựng Supabase? Bỏ qua bước 2–3, chạy `npm run dev` là website hoạt động đầy đủ ở **chế độ local**
-> (dữ liệu lưu trong trình duyệt, chỉ 1 thiết bị). Dùng để trình diễn trước hội chợ.
+> Chưa cấu hình Supabase? Bỏ qua bước 2–3, chạy `npm run dev` là website hoạt động đầy đủ với dữ liệu lưu trên thiết bị hiện tại. Để nhiều thiết bị cùng đồng bộ khi mở bán chính thức, hãy hoàn tất cấu hình Supabase bên dưới.
 
 ---
 
-## 1. Chạy thử trên máy
+## 1. Khởi chạy trên máy
 
 ```bash
 npm install
@@ -66,7 +65,7 @@ File này tạo:
   `admin_get_settings_secret`.
 - Bucket Storage `product-images` + chính sách đọc công khai / ghi cho admin.
 
-### 3.2. Nạp 32 sản phẩm khảo sát
+### 3.2. Nạp 32 sản phẩm chính thức
 
 1. **New query** lần nữa.
 2. Copy toàn bộ `supabase/seed.sql`, dán, **Run**.
@@ -76,11 +75,11 @@ Kiểm tra:
 ```sql
 select count(*) filter (where source = 'default' and status <> 'hidden') from public.products;   -- phải là 32
 select sum(stock) as sl, sum(price*stock) as dt, sum(import_price*stock) as von
-from public.products;
--- 32 sản phẩm khảo sát: tồn 1.600 đơn vị (50 mỗi sản phẩm), doanh thu dự toán 130.600.000 đ; giá bán = 70% trung điểm khảo sát; giá vốn chưa xác nhận.
+from public.products where status <> 'hidden';
+-- 32 sản phẩm chính thức: tồn 1.600 đơn vị (50 mỗi sản phẩm), doanh thu dự toán 130.600.000 đ, vốn nhập 101.950.000 đ.
 ```
 
-Nếu cơ sở dữ liệu đã được triển khai, chạy `supabase/catalog-update.sql` một lần để ẩn danh mục seed cũ, thêm 32 sản phẩm khảo sát và cập nhật view. Script không xóa sản phẩm customer/vendor hoặc đơn hàng. Với cài đặt mới, chạy `schema.sql` rồi `seed.sql`.
+Nếu cơ sở dữ liệu đã được triển khai trước đó, chạy `supabase/catalog-update.sql` một lần để ẩn danh mục cũ, cập nhật 32 sản phẩm chính thức (đủ huyện, xã, dân tộc, dinh dưỡng, giá vốn) và cập nhật view. Script không xóa sản phẩm customer/vendor hoặc đơn hàng. Với cài đặt mới, chạy `schema.sql` rồi `seed.sql`.
 
 ### 3.3. Tạo tài khoản ban tổ chức
 
@@ -129,7 +128,7 @@ VITE_HOTLINE=0218 3851 234
 VITE_TELEGRAM_ENABLED=false
 ```
 
-Chạy lại `npm run dev`. Vào `/admin`: badge phải hiện **Supabase** (không còn **Local**).
+Chạy lại `npm run dev`. Vào `/admin`: badge phải hiện **Trực tuyến** (không còn **Thiết bị**).
 Đăng nhập bằng email/mật khẩu ở bước 3.3.
 
 ---
@@ -138,11 +137,11 @@ Chạy lại `npm run dev`. Vào `/admin`: badge phải hiện **Supabase** (kh�
 
 | Việc làm | Kết quả mong đợi |
 | --- | --- |
-| Mở `/cua-hang` | 32 sản phẩm khảo sát đang bán; giá bán = 70% trung điểm khảo sát; tồn 50 mỗi sản phẩm |
+| Mở `/cua-hang` | 32 sản phẩm chính thức đang bán; giá bán = 70% trung điểm khảo sát; tồn 50 mỗi sản phẩm |
 | Đặt 1 đơn ở `/dat-hang` | Nhận mã `HSXM-XXXXXX` |
 | Vào `/admin` → Đơn hàng | Thấy đơn vừa tạo, chuông báo số đơn mới |
 | Mở `/cua-hang` trên **điện thoại khác** | Thấy tồn kho đã giảm sau đơn vừa đặt |
-| `/khao-sat-gia` | Doanh thu dự toán 130.600.000 đ · lợi nhuận chưa tính (giá vốn chưa biết) |
+| `/khao-sat-gia` | Doanh thu dự toán 130.600.000 đ · Vốn nhập 101.950.000 đ · Lợi nhuận ròng 26.934.000 đ (20,62%) |
 
 Nếu tồn kho không giảm giữa hai thiết bị → kiểm tra `.env` đã đúng URL/key và đã restart `npm run dev`.
 
@@ -210,7 +209,7 @@ Lỗi Telegram **không** làm hỏng việc đặt hàng của khách (hàm đ�
 | Hiện tượng | Nguyên nhân | Cách xử lý |
 | --- | --- | --- |
 | `/admin` báo “Tài khoản chưa được cấp quyền” | Thiếu dòng trong `public.admins` | Chạy SQL ở bước 3.3 |
-| Badge vẫn là **Local** | `.env` sai tên biến hoặc chưa restart dev server | Kiểm tra tiền tố `VITE_`, chạy lại `npm run dev` |
+| Badge vẫn là **Thiết bị** | `.env` sai tên biến hoặc chưa restart dev server | Kiểm tra tiền tố `VITE_`, chạy lại `npm run dev` |
 | Đặt hàng báo “Sản phẩm … hiện không thể đặt” | Sản phẩm `hidden` / `pending_approval` hoặc hết tồn | `/admin` → Sản phẩm → đổi trạng thái hoặc tăng số lượng |
 | Đặt hàng báo “chỉ còn N …” | Hai khách đặt cùng lúc, hàm đã khóa dòng và từ chối | Khách giảm số lượng; admin tăng tồn |
 | Upload ảnh lỗi “bucket chưa tạo” | Chưa chạy phần Storage trong `schema.sql` | Chạy lại đoạn 11 của `schema.sql` |

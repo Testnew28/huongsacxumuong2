@@ -3,7 +3,7 @@ import { useStore } from '@/context/StoreContext';
 import { MotifDivider } from '@/components/ui/Motif';
 
 export function Footer() {
-  const { settings, mode } = useStore();
+  const { settings } = useStore();
 
   return (
     <footer className="mt-16 border-t border-wood-300/40 bg-forest-900 text-cream/80">
@@ -15,8 +15,8 @@ export function Footer() {
               Gian hàng nông sản sạch Hòa Bình · Hội chợ Dinh dưỡng
             </p>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-cream/70">
-              Dự án STEM của học sinh Trường PT DTNT THPT Hòa Bình. nông sản địa phương và sản phẩm tham khảo bán lẻ
-              Mường – Thái – Tày – Dao – Kinh, giá khảo sát minh bạch, nguồn gốc rõ ràng.
+              Dự án STEM của học sinh Trường PT DTNT THPT Hòa Bình. Kết nối nông sản sạch bản địa của đồng bào
+              Mường – Thái – Tày – Dao – Kinh với giá khảo sát minh bạch, nguồn gốc rõ ràng.
             </p>
             <p className="mt-4 text-sm text-cream/70">
               Điểm nhận hàng: <span className="text-white">{settings.pickupAddress}</span>
@@ -62,7 +62,7 @@ export function Footer() {
         <div className="flex flex-col gap-2 text-[11px] text-cream/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Trường PT DTNT THPT Hòa Bình – Phường Tân Hòa, TP. Hòa Bình.</p>
           <p>
-            Dữ liệu: {mode === 'supabase' ? 'Supabase (PostgreSQL)' : 'chế độ chạy thử cục bộ'} · Giá tham khảo retailer được phân biệt với khảo sát địa phương.
+            Hội chợ Dinh dưỡng · Nông sản sạch Hòa Bình – giá minh bạch, nguồn gốc rõ ràng.
           </p>
         </div>
       </div>

@@ -56,7 +56,7 @@ export function AdminSettings() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-2 rounded-xl2 border border-wood-300/30 bg-rice/70 px-3 py-2.5 shadow-sm">
         <Badge tone={mode === 'supabase' ? 'forest' : 'honey'}>
-          {mode === 'supabase' ? 'Supabase' : 'Chạy thử cục bộ'}
+          {mode === 'supabase' ? 'Đồng bộ trực tuyến' : 'Lưu trữ trên thiết bị'}
         </Badge>
         <p className="text-xs text-ink/55">Thay đổi chỉ áp dụng sau khi bấm “Lưu cấu hình”.</p>
       </div>
@@ -75,7 +75,7 @@ export function AdminSettings() {
             step={1000}
             value={form.shippingCost}
             onChange={(e) => update('shippingCost', Number(e.target.value))}
-            hint={`Hiện tại: ${formatVND(form.shippingCost)}. Mặc định theo tài liệu: 1.716.000 đ.`}
+            hint={`Hiện tại: ${formatVND(form.shippingCost)}.`}
           />
           <div className="rounded-xl border border-wood-300/30 bg-cream p-3 text-xs">
             <p className="text-ink/55">Ảnh hưởng lên báo cáo</p>
@@ -169,8 +169,8 @@ export function AdminSettings() {
 
         {!bankReady && (
           <p className="mt-3 rounded-xl border border-honey-300/80 bg-honey-100/70 px-3 py-2.5 text-xs leading-relaxed text-honey-800">
-            Số tài khoản hiện là placeholder. Khách chọn chuyển khoản sẽ được nhắc thanh toán COD cho tới khi bạn cập nhật
-            số thật.
+            Chưa cập nhật số tài khoản ngân hàng chính thức. Khách chọn chuyển khoản sẽ được hướng dẫn thanh toán tiền
+            mặt (COD) khi nhận hàng tại trường cho tới khi cập nhật số tài khoản.
           </p>
         )}
       </section>

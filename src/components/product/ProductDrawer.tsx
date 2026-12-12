@@ -8,7 +8,7 @@ import { LeafCheck } from '@/components/ui/Motif';
 import { ProductImage } from './ProductImage';
 import { EthnicBadge } from './EthnicBadge';
 import { availableStock, isOrderable, productCategoryLabel } from '@/lib/repo';
-import { formatPercent, formatVND } from '@/lib/format';
+import { formatPercent, formatVND, shortAddress } from '@/lib/format';
 import { marketAverage, savingRatio } from '@/lib/finance';
 import { useCart } from '@/context/CartContext';
 import { useToast } from '@/context/ToastContext';
@@ -103,7 +103,6 @@ export function ProductDrawer({
           alt={product.imageAlt || `Ảnh sản phẩm ${product.name}`}
           categoryId={product.categoryId}
           seed={product.id + product.name}
-          showIllustration={!product.benchmarkNote || Boolean(product.imageUrl)}
           className="aspect-[4/3] w-full"
           priority
         />
@@ -117,8 +116,14 @@ export function ProductDrawer({
           </div>
           <h2 className="break-words text-xl leading-snug sm:text-2xl">{product.name}</h2>
           <p className="mt-1 break-words text-sm leading-relaxed text-ink/60">
-            {product.commune ? `${product.commune}, ` : ''}
-            {product.district} · Quy cách: <strong className="text-ink/80">{product.unit}</strong>
+            {[
+              shortAddress(product.district, product.commune),
+              product.marketLocation ? `Khảo sát: ${product.marketLocation}` : '',
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+            {product.district || product.commune || product.marketLocation ? ' · ' : ''}
+            Quy cách: <strong className="text-ink/80">{product.unit}</strong>
           </p>
         </div>
 
@@ -135,29 +140,20 @@ export function ProductDrawer({
         <section className="rounded-xl2 border border-wood-300/40 bg-cream/70 p-4 shadow-sm sm:p-5">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wide text-ink/60">{product.benchmarkNote ? 'Giá tham khảo tạm tính' : 'Giá tại hội chợ'}</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-ink/60">Giá tại hội chợ</p>
               <p className="price-tag break-words text-xl font-extrabold text-cam-600 sm:text-2xl">{formatVND(product.price)}</p>
             </div>
-            {!product.benchmarkNote && saving > 0.001 ? (
+            {saving > 0.001 && (
               <Badge tone="forest" className="shrink-0 text-xs">
                 Rẻ hơn chợ {formatPercent(saving, 1)}
-              </Badge>
-            ) : (
-              <Badge tone="honey" className="shrink-0 text-xs">
-                Giá tham khảo
               </Badge>
             )}
           </div>
 
-          {product.benchmarkNote ? (
-            <p className="mt-3 break-words text-xs leading-relaxed text-ink/60">
-              Khoảng giá khảo sát tại {product.marketLocation}: {formatVND(product.marketMin)} – {formatVND(product.marketMax)} / {product.unit}
-            </p>
-          ) : (
-            <div className="mt-3 min-w-0 space-y-2 text-xs">
+          <div className="mt-3 min-w-0 space-y-2 text-xs">
             <div>
               <div className="mb-1 flex min-w-0 items-baseline justify-between gap-2 text-ink/60">
-                <span className="min-w-0 break-words">{product.benchmarkNote ? `Khoảng khảo sát tại ${product.marketLocation || 'chợ địa phương'}` : 'Giá chợ trung bình'}</span>
+                <span className="min-w-0 break-words">Giá chợ trung bình</span>
                 <span className="shrink-0 font-semibold">{formatVND(marketAvg)}</span>
               </div>
               <div className="h-2.5 w-full max-w-full overflow-hidden rounded-full bg-wood-100">
@@ -169,7 +165,7 @@ export function ProductDrawer({
             </div>
             <div>
               <div className="mb-1 flex min-w-0 items-baseline justify-between gap-2 text-ink/60">
-                <span className="min-w-0 break-words">{product.benchmarkNote ? 'Trung điểm tham khảo tạm tính' : 'Giá hội chợ'}</span>
+                <span className="min-w-0 break-words">Giá hội chợ</span>
                 <span className="shrink-0 font-semibold text-forest-700">{formatVND(product.price)}</span>
               </div>
               <div className="h-2.5 w-full max-w-full overflow-hidden rounded-full bg-wood-100">
@@ -180,11 +176,21 @@ export function ProductDrawer({
               </div>
             </div>
             <p className="pt-1 text-[11px] leading-relaxed text-ink/60">
-              {product.benchmarkNote ? 'Khoảng giá khảo sát' : 'Khảo sát chợ Tân Hòa & TP. Hòa Bình'}: {formatVND(product.marketMin)} – {formatVND(product.marketMax)}
+              {product.marketLocation ? `Khảo sát tại ${product.marketLocation}` : 'Khảo sát chợ địa phương Hòa Bình'}:{' '}
+              {formatVND(product.marketMin)} – {formatVND(product.marketMax)} / {product.unit}
             </p>
           </div>
+
+          {product.lyDoReHon && product.lyDoReHon.length > 0 && (
+            <div className="mt-3 border-t border-wood-300/40 pt-3">
+              <p className="text-xs font-semibold text-forest-800">Vì sao giá hội chợ ưu đãi hơn?</p>
+              <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-ink/70">
+                {product.lyDoReHon.map((reason) => (
+                  <li key={reason}>{reason}</li>
+                ))}
+              </ul>
+            </div>
           )}
-          {product.benchmarkNote && <div className="mt-3 space-y-2 border-t border-wood-300/40 pt-3"><p className="break-words text-xs leading-relaxed text-honey-800">{product.benchmarkNote}</p>{product.priceSources?.map((source) => <p key={source.url} className="break-words text-xs leading-relaxed text-ink/70"><a className="font-semibold text-forest-700 underline" href={source.url} target="_blank" rel="noreferrer">{source.seller}</a> · {formatVND(source.packPrice)} / {source.packSize}{source.listPrice ? ` (giá niêm yết ${formatVND(source.listPrice)})` : ''} · ${source.observedAt}{source.stockNote ? ` · ${source.stockNote}` : ''}</p>)}</div>}
         </section>
 
         {/* Khoa học */}

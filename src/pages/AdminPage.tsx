@@ -4,7 +4,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useStore } from '@/context/StoreContext';
 import { useToast } from '@/context/ToastContext';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { fetchOrders, backendMode } from '@/lib/repo';
+import { fetchOrders } from '@/lib/repo';
 import { actualRevenue, computeFinance } from '@/lib/finance';
 import { formatNumber, formatVND } from '@/lib/format';
 import type { Order } from '@/types';
@@ -214,12 +214,12 @@ export function AdminPage() {
           <div>
             <h1 className="text-balance font-display text-2xl text-forest-900 sm:text-[1.75rem]">Bảng điều khiển ban tổ chức</h1>
             <p className="mt-1 max-w-prose text-xs leading-relaxed text-ink/55">
-              {settings.pickupAddress} · {mode === 'supabase' ? 'Dữ liệu Supabase' : 'Chạy thử cục bộ (một thiết bị)'}
+              {settings.pickupAddress} · {mode === 'supabase' ? 'Đồng bộ trực tuyến' : 'Lưu trữ trên thiết bị'}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone={mode === 'supabase' ? 'forest' : 'honey'}>
-              {mode === 'supabase' ? 'Supabase' : 'Local'}
+              {mode === 'supabase' ? 'Trực tuyến' : 'Thiết bị'}
             </Badge>
             <Button
               variant="outline"
@@ -284,9 +284,8 @@ export function AdminPage() {
 
         <div className="mt-6 flex flex-col gap-2 rounded-xl2 border border-wood-300/30 bg-rice/70 px-3 py-2.5 text-[11px] text-ink/55 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <span>
-            {backendMode === 'supabase'
-              ? 'Đang dùng Supabase: dữ liệu đồng bộ giữa các thiết bị theo chính sách RLS.'
-              : 'Chế độ chạy thử: dữ liệu chỉ lưu trên trình duyệt này. Cấu hình Supabase để dùng thật.'}
+            Hệ thống quản trị Hội chợ Dinh dưỡng – Trường PT DTNT THPT Hòa Bình. Mọi cập nhật sản phẩm, đơn hàng và
+            cấu hình được áp dụng tức thời.
           </span>
           <StiltHouseMark className="hidden h-8 w-12 shrink-0 text-wood-400 sm:block" />
         </div>

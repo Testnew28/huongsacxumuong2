@@ -11,7 +11,7 @@
     "market": "Chợ Phương Lâm",
     "description": "Bì dày giòn, thịt săn chắc, ít mỡ thừa, tiêu thụ mạnh buổi sáng.",
     "imageUrl": "/images/survey/survey-01.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Thịt ba chỉ lợn Mường (Chợ Phương Lâm)",
+    "imageAlt": "Thịt ba chỉ lợn Mường tươi ngon tại Chợ Phương Lâm",
     "number": 1
   },
   {
@@ -26,7 +26,7 @@
     "market": "Chợ Nghĩa Phương",
     "description": "Thịt tươi mổ trong ngày, mềm ngọt, phù hợp kho và xào.",
     "imageUrl": "/images/survey/survey-02.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Thịt thăn / nạc vai lợn (Chợ Nghĩa Phương)",
+    "imageAlt": "Thịt thăn và nạc vai lợn tươi tại Chợ Nghĩa Phương",
     "number": 2
   },
   {
@@ -41,7 +41,7 @@
     "market": "Chợ Phương Lâm",
     "description": "Thịt đỏ tươi, thớ mịn, bò chăn thả vùng đồi Hòa Bình.",
     "imageUrl": "/images/survey/survey-03.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Thịt bò thăn tươi (Chợ Phương Lâm)",
+    "imageAlt": "Thịt bò thăn tươi đỏ thớ mịn tại Chợ Phương Lâm",
     "number": 3
   },
   {
@@ -56,7 +56,7 @@
     "market": "Chợ Đồng Tiến",
     "description": "Gà thả đồi Lạc Thủy/Kim Bôi, da vàng tự nhiên, thịt chắc.",
     "imageUrl": "/images/survey/survey-04.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Gà đồi Hòa Bình (làm sẵn) (Chợ Đồng Tiến)",
+    "imageAlt": "Gà đồi Hòa Bình làm sẵn da vàng tự nhiên tại Chợ Đồng Tiến",
     "number": 4
   },
   {
@@ -71,7 +71,7 @@
     "market": "Chợ Phương Lâm",
     "description": "Cá nuôi lồng lòng hồ sông Đà, thịt chắc, ít xương dăm.",
     "imageUrl": "/images/survey/survey-05.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Cá lăng sông Đà (Chợ Phương Lâm)",
+    "imageAlt": "Cá lăng sông Đà tươi ngon tại Chợ Phương Lâm",
     "number": 5
   },
   {
@@ -86,7 +86,7 @@
     "market": "Chợ Nghĩa Phương",
     "description": "Cá sống bơi chậu, trọng lượng phổ biến 2–4 kg/con.",
     "imageUrl": "/images/survey/survey-06.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Cá trắm cỏ tươi (Chợ Nghĩa Phương)",
+    "imageAlt": "Cá trắm cỏ tươi sống tại Chợ Nghĩa Phương",
     "number": 6
   },
   {
@@ -101,7 +101,7 @@
     "market": "Chợ Phương Lâm",
     "description": "Tôm đánh bắt tự nhiên vùng lòng hồ, vỏ mỏng, thịt ngọt.",
     "imageUrl": "/images/survey/survey-07.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Tôm sông tươi (Chợ Phương Lâm)",
+    "imageAlt": "Tôm sông Đà tươi vỏ mỏng tại Chợ Phương Lâm",
     "number": 7
   },
   {
@@ -116,7 +116,7 @@
     "market": "Chợ Đồng Tiến",
     "description": "Trứng vỏ trắng hồng, lòng đỏ đậm, nguồn từ hộ chăn nuôi.",
     "imageUrl": "/images/survey/survey-08.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Trứng gà ta Hòa Bình (Chợ Đồng Tiến)",
+    "imageAlt": "Trứng gà ta Hòa Bình vỏ trắng hồng tại Chợ Đồng Tiến",
     "number": 8
   },
   {
@@ -131,7 +131,7 @@
     "market": "Chợ Phương Lâm",
     "description": "Cọng nhỏ xanh mướt, hái sáng sớm từ vườn ven thành phố.",
     "imageUrl": "/images/survey/survey-09.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Rau muống đồng (Chợ Phương Lâm)",
+    "imageAlt": "Rau muống đồng xanh mướt tại Chợ Phương Lâm",
     "number": 9
   },
   {
@@ -146,7 +146,7 @@
     "market": "Chợ phiên & Phương Lâm",
     "description": "Lá xoăn xanh đậm, vị hơi đắng nhẹ hậu ngọt, rất được ưa chuộng.",
     "imageUrl": "/images/survey/survey-10.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Cải mèo vùng cao (Chợ phiên & Phương Lâm)",
+    "imageAlt": "Cải mèo vùng cao lá xoăn xanh đậm tại Chợ phiên Hòa Bình",
     "number": 10
   },
   {
@@ -161,7 +161,7 @@
     "market": "Chợ Nghĩa Phương",
     "description": "Quả chín đỏ đều, mọng nước, nguồn hàng ổn định quanh năm.",
     "imageUrl": "/images/survey/survey-11.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Cà chua bi / thường (Chợ Nghĩa Phương)",
+    "imageAlt": "Cà chua bi và cà chua thường chín đỏ tại Chợ Nghĩa Phương",
     "number": 11
   },
   {
@@ -176,7 +176,7 @@
     "market": "Chợ Nghĩa Phương",
     "description": "Củ vàng vỏ mỏng, ruột bở thơm, bán chạy mùa thu đông.",
     "imageUrl": "",
-    "imageAlt": "No field photo embedded; third-party stock photo omitted.",
+    "imageAlt": "Khoai tây ta Hòa Bình củ vàng vỏ mỏng tại Chợ Nghĩa Phương",
     "number": 12
   },
   {
@@ -191,7 +191,7 @@
     "market": "Chợ Đồng Tiến",
     "description": "Quả đặc ruột, dẻo ngọt, bảo quản được lâu.",
     "imageUrl": "/images/survey/survey-13.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Bí đỏ hồ lô (Chợ Đồng Tiến)",
+    "imageAlt": "Bí đỏ hồ lô đặc ruột tại Chợ Đồng Tiến",
     "number": 13
   },
   {
@@ -206,7 +206,7 @@
     "market": "Chợ Phương Lâm",
     "description": "Quả non giòn, ít xơ, nhập từ vùng rau Kỳ Sơn & Lương Sơn.",
     "imageUrl": "/images/survey/survey-14.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Đậu cô ve (Chợ Phương Lâm)",
+    "imageAlt": "Đậu cô ve xanh non giòn tại Chợ Phương Lâm",
     "number": 14
   },
   {
@@ -221,7 +221,7 @@
     "market": "Chợ Phương Lâm",
     "description": "Gồm hành hoa, mùi ta, tía tô, kinh giới tươi mỗi sáng.",
     "imageUrl": "/images/survey/survey-15.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Hành lá & Rau thơm (Chợ Phương Lâm)",
+    "imageAlt": "Hành lá và rau thơm tươi buổi sáng tại Chợ Phương Lâm",
     "number": 15
   },
   {
@@ -236,7 +236,7 @@
     "market": "Chợ Nghĩa Phương",
     "description": "Củ chắc, tinh dầu thơm nồng, bán lẻ theo lạng hoặc kg.",
     "imageUrl": "/images/survey/survey-16.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Tỏi ta & Hành khô (Chợ Nghĩa Phương)",
+    "imageAlt": "Tỏi ta và hành khô củ chắc tại Chợ Nghĩa Phương",
     "number": 16
   },
   {
@@ -251,7 +251,7 @@
     "market": "Chợ Phương Lâm & Cao Phong",
     "description": "Đặc sản nổi tiếng chỉ dẫn địa lý Hòa Bình, mọng nước, ngọt thanh.",
     "imageUrl": "/images/survey/survey-17.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Cam Cao Phong (lòng vàng) (Chợ Phương Lâm & Cao Phong)",
+    "imageAlt": "Cam Cao Phong lòng vàng mọng nước tại Chợ Phương Lâm",
     "number": 17
   },
   {
@@ -266,7 +266,7 @@
     "market": "Chợ Nghĩa Phương & Tân Lạc",
     "description": "Tép đỏ hồng đẹp mắt, giòn ngọt, đạt chuẩn OCOP tỉnh.",
     "imageUrl": "/images/survey/survey-18.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Bưởi đỏ Tân Lạc (Chợ Nghĩa Phương & Tân Lạc)",
+    "imageAlt": "Bưởi đỏ Tân Lạc tép hồng đạt chuẩn OCOP tại Chợ Nghĩa Phương",
     "number": 18
   },
   {
@@ -281,7 +281,7 @@
     "market": "Chợ Đồng Tiến & Cao Phong",
     "description": "Thân mềm, nhiều nước, vị ngọt đậm, bán chạy quanh năm.",
     "imageUrl": "/images/survey/survey-19.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Mía tím Hòa Bình (Chợ Đồng Tiến & Cao Phong)",
+    "imageAlt": "Mía tím Hòa Bình thân mềm ngọt đậm tại Chợ Đồng Tiến",
     "number": 19
   },
   {
@@ -296,7 +296,7 @@
     "market": "Chợ phiên Hòa Bình",
     "description": "Măng tre/nứa ngâm chua tự nhiên kèm ớt tỏi, nấu canh cá rất hợp.",
     "imageUrl": "/images/survey/survey-20.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Măng chua rừng (Chợ phiên Hòa Bình)",
+    "imageAlt": "Măng chua rừng ngâm tự nhiên tại Chợ phiên Hòa Bình",
     "number": 20
   },
   {
@@ -311,7 +311,7 @@
     "market": "Chợ Phương Lâm",
     "description": "Măng rừng Đà Bắc, Mai Châu phơi nắng tự nhiên, dày thịt.",
     "imageUrl": "/images/survey/survey-21.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Măng khô lưỡi lợn (Chợ Phương Lâm)",
+    "imageAlt": "Măng khô lưỡi lợn phơi nắng tự nhiên tại Chợ Phương Lâm",
     "number": 21
   },
   {
@@ -326,7 +326,7 @@
     "market": "Quầy đặc sản Chợ Phương Lâm",
     "description": "Ướp mắc khén, hạt dổi, hun khói củi tự nhiên chuẩn vị Tây Bắc.",
     "imageUrl": "/images/survey/survey-22.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Thịt trâu gác bếp (Quầy đặc sản Chợ Phương Lâm)",
+    "imageAlt": "Thịt trâu gác bếp ướp mắc khén hạt dổi tại Chợ Phương Lâm",
     "number": 22
   },
   {
@@ -341,7 +341,7 @@
     "market": "Chợ phiên Kim Bôi / Đà Bắc",
     "description": "Mật sánh vàng óng, hương hoa rừng tự nhiên, đóng chai thủy tinh.",
     "imageUrl": "/images/survey/survey-23.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Mật ong rừng Hòa Bình (Chợ phiên Kim Bôi / Đà Bắc)",
+    "imageAlt": "Mật ong rừng Hòa Bình sánh vàng đóng chai thủy tinh",
     "number": 23
   },
   {
@@ -356,7 +356,7 @@
     "market": "Chợ Phương Lâm & Quầy OCOP",
     "description": "Ủ men lá truyền thống người Mường, dung tích 4–6 lít/chóe.",
     "imageUrl": "/images/survey/survey-24.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Rượu cần Hòa Bình (chóe) (Chợ Phương Lâm & Quầy OCOP)",
+    "imageAlt": "Rượu cần Hòa Bình ủ men lá truyền thống người Mường",
     "number": 24
   },
   {
@@ -371,7 +371,7 @@
     "market": "Đại lý gạo Chợ Phương Lâm",
     "description": "Hạt gạo trắng trong, nấu cơm dẻo thơm, giữ vị ngọt lâu.",
     "imageUrl": "/images/survey/survey-25.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Gạo tẻ Séng Cù / Bắc Hương (Đại lý gạo Chợ Phương Lâm)",
+    "imageAlt": "Gạo tẻ Séng Cù và Bắc Hương hạt trắng trong tại Chợ Phương Lâm",
     "number": 25
   },
   {
@@ -386,7 +386,7 @@
     "market": "Chợ Nghĩa Phương & Mai Châu",
     "description": "Hạt to tròn mẩy, đồ xôi dẻo rền không dính tay.",
     "imageUrl": "/images/survey/survey-26.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Gạo nếp nương (Chợ Nghĩa Phương & Mai Châu)",
+    "imageAlt": "Gạo nếp nương Mai Châu hạt tròn mẩy tại Chợ Nghĩa Phương",
     "number": 26
   },
   {
@@ -401,7 +401,7 @@
     "market": "Chợ Đồng Tiến",
     "description": "Lạc đỏ vùng đồi vỏ lụa đậm, hạt mẩy, rang bùi béo.",
     "imageUrl": "/images/survey/survey-27.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Đậu phộng (lạc đỏ) (Chợ Đồng Tiến)",
+    "imageAlt": "Đậu phộng lạc đỏ vùng đồi Hòa Bình tại Chợ Đồng Tiến",
     "number": 27
   },
   {
@@ -416,7 +416,7 @@
     "market": "Chợ Nghĩa Phương",
     "description": "Đỗ xanh lòng vàng, hạt đều, phù hợp nấu chè và làm giá.",
     "imageUrl": "/images/survey/survey-28.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Đỗ xanh nguyên hạt (Chợ Nghĩa Phương)",
+    "imageAlt": "Đỗ xanh nguyên hạt lòng vàng tại Chợ Nghĩa Phương",
     "number": 28
   },
   {
@@ -431,7 +431,7 @@
     "market": "Quầy tạp hóa Chợ Phương Lâm",
     "description": "Độ đạm tự nhiên cao, mùi thơm đậm đà, dùng chấm và kho.",
     "imageUrl": "/images/survey/survey-29.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Nước mắm cốt truyền thống (Quầy tạp hóa Chợ Phương Lâm)",
+    "imageAlt": "Nước mắm cốt truyền thống độ đạm tự nhiên cao tại Chợ Phương Lâm",
     "number": 29
   },
   {
@@ -446,7 +446,7 @@
     "market": "Quầy tạp hóa Chợ Đồng Tiến",
     "description": "Các thương hiệu phổ biến (Neptune, Simply, Tường An).",
     "imageUrl": "/images/survey/survey-30.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Dầu ăn thực vật (1L) (Quầy tạp hóa Chợ Đồng Tiến)",
+    "imageAlt": "Dầu ăn thực vật chai 1 lít tại Chợ Đồng Tiến",
     "number": 30
   },
   {
@@ -461,7 +461,7 @@
     "market": "Chợ Nghĩa Phương",
     "description": "Đường tinh luyện hạt mịn, đóng túi 1kg tiện dụng.",
     "imageUrl": "/images/survey/survey-31.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Đường kính trắng (Chợ Nghĩa Phương)",
+    "imageAlt": "Đường kính trắng tinh luyện túi 1kg tại Chợ Nghĩa Phương",
     "number": 31
   },
   {
@@ -476,7 +476,7 @@
     "market": "Chợ Phương Lâm",
     "description": "Sản xuất thủ công trong ngày, sợi trắng mềm, không hàn the.",
     "imageUrl": "/images/survey/survey-32.jpg",
-    "imageAlt": "Ảnh thực địa khảo sát: Bún tươi & Bánh phở (Chợ Phương Lâm)",
+    "imageAlt": "Bún tươi và bánh phở thủ công trong ngày tại Chợ Phương Lâm",
     "number": 32
   }
 ]

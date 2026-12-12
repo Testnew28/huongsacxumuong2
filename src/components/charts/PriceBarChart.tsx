@@ -35,7 +35,7 @@ function detailHeightFor(reasons: string[]): number {
  * Vẽ bằng SVG thuần – nhẹ, không thư viện, chạy tốt trên điện thoại.
  * Có bảng dữ liệu thay thế cho trình đọc màn hình.
  */
-export function PriceBarChart({ products, limit = 34 }: PriceBarChartProps) {
+export function PriceBarChart({ products, limit = 40 }: PriceBarChartProps) {
   const [hover, setHover] = useState<number | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const data = useMemo(

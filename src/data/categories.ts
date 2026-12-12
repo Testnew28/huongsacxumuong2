@@ -1,4 +1,4 @@
-// Nhóm sản phẩm dùng cho danh mục khảo sát chợ
+// Nhóm sản phẩm chính thức của gian hàng Hương Sắc Xứ Mường
 export interface Category {
   id: string;
   name: string;
@@ -12,28 +12,28 @@ export const CATEGORIES: Category[] = [
     id: 'trai-cay',
     name: 'Trái cây, đặc sản & đồ uống',
     shortName: 'Đặc sản & đồ uống',
-    description: 'Đặc sản, hoa quả, mật ong và đồ uống ghi nhận trong khảo sát chợ.',
+    description: 'Đặc sản, trái cây bản địa, mật ong và đồ uống truyền thống Hòa Bình.',
     tone: 'honey',
   },
   {
     id: 'rau-cu',
     name: 'Rau xanh, củ quả & gia vị',
     shortName: 'Rau củ & gia vị',
-    description: 'Rau củ và gia vị theo danh mục khảo sát.',
+    description: 'Rau xanh, củ quả sạch và gia vị thu hái từ các vườn địa phương.',
     tone: 'shoot',
   },
   {
     id: 'gao-kho',
     name: 'Gạo, ngũ cốc & thực phẩm khô',
     shortName: 'Gạo & đồ khô',
-    description: 'Gạo, các loại đậu, đồ khô và thực phẩm đóng gói khảo sát.',
+    description: 'Gạo đặc sản, các loại hạt, đồ khô và thực phẩm thiết yếu.',
     tone: 'wood',
   },
   {
     id: 'tuoi-song',
     name: 'Thịt, cá & thực phẩm tươi sống',
     shortName: 'Thịt cá & tươi sống',
-    description: 'Thịt, cá, thủy sản và trứng ghi nhận tại các chợ khảo sát.',
+    description: 'Thịt sạch, cá sông Đà, thủy sản và trứng gà ta tươi ngon trong ngày.',
     tone: 'thocam',
   },
 ];

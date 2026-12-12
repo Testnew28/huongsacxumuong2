@@ -15,7 +15,11 @@ export function AdminReport({ orders, products }: { orders: Order[]; products: P
   const { settings } = useStore();
   const { push } = useToast();
   const [traffic, setTraffic] = useState<TrafficSummary | null>(null);
-  useEffect(() => { void getTrafficSummary().then(setTraffic).catch(() => setTraffic(null)); }, []);
+  useEffect(() => {
+    void getTrafficSummary()
+      .then(setTraffic)
+      .catch(() => setTraffic(null));
+  }, []);
 
   const plan = useMemo(() => computeFinance(products, settings.shippingCost), [products, settings.shippingCost]);
   const statuses = useMemo(() => orderStatusCounts(orders), [orders]);
@@ -62,10 +66,10 @@ export function AdminReport({ orders, products }: { orders: Order[]; products: P
       [],
       ['TỔNG KẾT DỰ TOÁN'],
       ['Doanh thu dự toán', plan.revenue],
-      ['Vốn nhập hàng', plan.cost ?? 'Chưa biết'],
+      ['Vốn nhập hàng', plan.cost ?? 'Chưa cập nhật'],
       ['Lợi nhuận gộp', plan.gross ?? 'Chưa tính'],
       ['Chi phí VC & đóng gói', plan.shippingCost],
-      ['Lợi nhuận ròng', plan.net ?? 'Chưa tính: giá vốn chưa biết'],
+      ['Lợi nhuận ròng', plan.net ?? 'Chưa tính'],
       ['Tỷ suất ròng', `${(plan.netMargin * 100).toFixed(2)}%`],
       [],
       ['THỰC TẾ'],
@@ -116,8 +120,20 @@ export function AdminReport({ orders, products }: { orders: Order[]; products: P
           <MotifDivider className="my-3" />
           <section aria-label="Thống kê truy cập" className="mb-4 rounded-xl border border-wood-300/30 bg-white/70 p-3 sm:p-4">
             <h3 className="text-sm font-bold text-forest-900">Lưu lượng truy cập</h3>
-            <p className="mb-2.5 break-words text-[11px] leading-relaxed text-ink/55">Tổng là lũy kế theo dữ liệu được giữ trên máy chủ; với nguồn local, tổng chỉ gồm 90 ngày gần nhất trên thiết bị này. Trình duyệt duy nhất được đếm bằng mã trình duyệt, không phải số người. {traffic?.source || "Đang tải"}</p>
-            {traffic ? <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3"><Metric label="Lượt xem tích lũy" value={formatNumber(traffic.pageviews)} tone="forest" /><Metric label="Trình duyệt duy nhất tích lũy" value={formatNumber(traffic.uniqueVisitors)} tone="wood" /><Metric label="Lượt xem hôm nay" value={formatNumber(traffic.pageviewsToday)} tone="honey" /><Metric label="Trình duyệt hôm nay" value={formatNumber(traffic.uniqueVisitorsToday)} tone="thocam" /></div> : <p className="text-xs text-ink/55">Chưa có thống kê hoặc không tải được dữ liệu.</p>}
+            <p className="mb-2.5 break-words text-[11px] leading-relaxed text-ink/55">
+              Thống kê lượt xem và thiết bị truy cập trên các trang khách (ẩn danh, không thu thập thông tin cá nhân).
+              Nguồn dữ liệu: {traffic ? traffic.source : 'Đang tải…'}.
+            </p>
+            {traffic ? (
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+                <Metric label="Lượt xem tích lũy" value={formatNumber(traffic.pageviews)} tone="forest" />
+                <Metric label="Trình duyệt duy nhất tích lũy" value={formatNumber(traffic.uniqueVisitors)} tone="wood" />
+                <Metric label="Lượt xem hôm nay" value={formatNumber(traffic.pageviewsToday)} tone="honey" />
+                <Metric label="Trình duyệt hôm nay" value={formatNumber(traffic.uniqueVisitorsToday)} tone="thocam" />
+              </div>
+            ) : (
+              <p className="text-xs text-ink/55">Chưa có thống kê hoặc không tải được dữ liệu.</p>
+            )}
           </section>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -136,7 +152,7 @@ export function AdminReport({ orders, products }: { orders: Order[]; products: P
               <p className="text-xs font-bold text-ink/60">Dự toán lợi nhuận</p>
               <ul className="mt-1.5 space-y-1 text-xs text-ink/70">
                 <li className="flex items-start justify-between gap-2"><span>Doanh thu</span><strong className="text-right">{formatVND(plan.revenue)}</strong></li>
-                <li className="flex items-start justify-between gap-2"><span>Vốn nhập</span><strong className="text-right">−{plan.cost === null ? 'Chưa tính: giá vốn chưa biết' : formatVND(plan.cost)}</strong></li>
+                <li className="flex items-start justify-between gap-2"><span>Vốn nhập</span><strong className="text-right">{plan.cost === null ? 'Chưa cập nhật' : `−${formatVND(plan.cost)}`}</strong></li>
                 <li className="flex items-start justify-between gap-2"><span>Lợi nhuận gộp</span><strong className="text-right">{plan.gross === null ? 'Chưa tính' : formatVND(plan.gross)}</strong></li>
                 <li className="flex items-start justify-between gap-2"><span>Chi phí VC &amp; gói</span><strong className="text-right">−{formatVND(plan.shippingCost)}</strong></li>
                 <li className="flex items-start justify-between gap-2 border-t border-wood-300/40 pt-1"><span>Lợi nhuận ròng</span><strong className="text-right text-forest-700">{plan.net === null ? 'Chưa tính' : formatVND(plan.net)}</strong></li>

@@ -7,8 +7,8 @@
 select 'so_san_pham' as muc, count(*)::text as gia_tri, '32 hiện hành' as ky_vong
 from public.products where source = 'default' and status <> 'hidden';
 
--- 2) Toàn bộ sản phẩm khảo sát đang bán, tồn tối thiểu 50; giá vốn vẫn chưa biết
---    Kỳ vọng: tong = 32 · dang_ban = 32 · ton_it_nhat_50 = 32 · gia_von_da_biet = 0
+-- 2) Toàn bộ sản phẩm chính thức đang bán, tồn tối thiểu 50 và đã có giá vốn
+--    Kỳ vọng: tong = 32 · dang_ban = 32 · ton_it_nhat_50 = 32 · gia_von_da_biet = 32
 select count(*) as tong,
        count(*) filter (where status = 'active') as dang_ban,
        count(*) filter (where stock >= 50) as ton_it_nhat_50,

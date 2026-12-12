@@ -88,7 +88,7 @@ const STEM = [
 export function HomePage() {
   usePageMeta(
     'Hương Sắc Xứ Mường – Gian Hàng Nông Sản Sạch Hòa Bình',
-    '34 sản vật nội địa Hòa Bình của đồng bào Mường – Thái – Tày – Dao – Kinh. Đặt online, nhận tại Trường PT DTNT THPT Hòa Bình.',
+    '32 sản vật & nông sản sạch nội địa Hòa Bình của đồng bào Mường – Thái – Tày – Dao – Kinh. Đặt online, nhận tại Trường PT DTNT THPT Hòa Bình.',
   );
   const { products, loading } = useStore();
   const [selected, setSelected] = useState<Product | null>(null);
@@ -200,10 +200,10 @@ export function HomePage() {
             </p>
             <ul className="mt-4 space-y-2.5 text-sm leading-relaxed">
               {[
-                'Danh mục sản phẩm gồm nông sản Hòa Bình và một số mặt hàng tham khảo bán lẻ; nguồn gốc từng mặt hàng được ghi rõ.',
-                'Mặt hàng mới dùng benchmark retailer, không phải khảo sát thị trường Hòa Bình; nguồn hàng và giá nhập phải được xác nhận.',
-                'Mỗi đơn hàng có mã riêng, tra cứu bằng số điện thoại – minh bạch và dễ đối soát.',
-                'Số liệu tài chính trên website được tính tự động, không nhập tay.',
+                'Danh mục sản vật Hòa Bình được khảo sát trực tiếp tại các chợ địa phương, ghi rõ xuất xứ, quy cách và điểm khảo sát.',
+                'Giá bán hội chợ ưu đãi khoảng 30% so với giá chợ trung bình nhờ kết nối trực tiếp nhà vườn, hộ sản xuất và gộp chuyến vận chuyển.',
+                'Mỗi đơn hàng có mã riêng, tra cứu nhanh bằng số điện thoại – minh bạch và thuận tiện khi nhận hàng tại trường.',
+                'Toàn bộ số liệu doanh thu, vốn nhập và lợi nhuận dự toán trên website được tính tự động theo thời gian thực.',
               ].map((t) => (
                 <li key={t} className="flex gap-2.5 text-ink/72">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cam-500" />

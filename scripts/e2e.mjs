@@ -35,21 +35,47 @@ try {
   const homeText = await page.$eval('body', (b) => b.innerText);
   ok('Trang chủ hiển thị', homeText.includes('Hương sắc núi rừng'));
   ok('Trang chủ có 4 trụ cột STEM', ['Science', 'Technology', 'Engineering', 'Math'].every((s) => homeText.includes(s)));
+  ok('Trang chủ không còn nội dung thử nghiệm', !homeText.includes('chạy thử') && !homeText.includes('benchmark retailer'));
+  ok('Trang chủ có sản vật tiêu biểu', homeText.includes('Cam Cao Phong'));
 
   // 2) Cửa hàng
   await page.goto(BASE + '/cua-hang', { waitUntil: 'networkidle2' });
   await page.waitForSelector('article[id^="product-"]');
   const cardCount = await page.$$eval('article[id^="product-"]', (els) => els.length);
-  ok('Cửa hàng có 34 sản phẩm', cardCount === 34, `count=${cardCount}`);
+  ok('Cửa hàng có 32 sản phẩm', cardCount === 32, `count=${cardCount}`);
+
+  // kiểm tra bộ lọc huyện & dân tộc
+  await page.evaluate(() => {
+    const btn = [...document.querySelectorAll('button')].find((b) => b.textContent.includes('Lọc'));
+    btn?.click();
+  });
+  await page.waitForSelector('select[aria-label="Khoảng giá tối đa"], input[aria-label="Khoảng giá tối đa"]');
+  await page.evaluate(() => {
+    const selects = [...document.querySelectorAll('select')];
+    const distSelect = selects.find((s) => [...s.options].some((o) => o.value === 'Huyện Cao Phong'));
+    if (distSelect) {
+      distSelect.value = 'Huyện Cao Phong';
+      distSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  });
+  await new Promise((r) => setTimeout(r, 400));
+  const caoPhongCount = await page.$$eval('article[id^="product-"]', (els) => els.length);
+  ok('Lọc theo huyện hoạt động', caoPhongCount > 0 && caoPhongCount < 32, `count=${caoPhongCount}`);
+
+  await page.evaluate(() => {
+    const btn = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Xóa lọc');
+    btn?.click();
+  });
+  await new Promise((r) => setTimeout(r, 400));
 
   // tìm kiếm không dấu
   const search = await page.$('input[type="search"]');
   await search.type('mang');
   await new Promise((r) => setTimeout(r, 700));
   const searchText = await page.$eval('body', (b) => b.innerText);
-  ok('Tìm "mang" ra Măng', searchText.includes('Măng nứa') || searchText.includes('Măng khô') || searchText.includes('Măng vầu'));
+  ok('Tìm "mang" ra Măng', searchText.includes('Măng chua rừng') || searchText.includes('Măng khô lưỡi lợn'));
   const filteredCount = await page.$$eval('article[id^="product-"]', (els) => els.length);
-  ok('Lọc không dấu thu hẹp kết quả', filteredCount > 0 && filteredCount < 34, `count=${filteredCount}`);
+  ok('Lọc không dấu thu hẹp kết quả', filteredCount > 0 && filteredCount < 32, `count=${filteredCount}`);
 
   // xóa tìm kiếm
   await page.$eval('input[type="search"]', (el) => {
@@ -117,7 +143,14 @@ try {
   const scienceText = await page.$eval('body', (b) => b.innerText);
   ok('Trang khoa học có thẻ lật', scienceText.includes('Lên men lactic') && scienceText.includes('hoạt độ nước'));
 
-  // 9) Tạo sản phẩm mới (chế độ A)
+  // 9) Bảng dự toán trước khi thêm SP mới: có đủ vốn & lợi nhuận ròng
+  await page.goto(BASE + '/khao-sat-gia', { waitUntil: 'networkidle2' });
+  await new Promise((r) => setTimeout(r, 1500));
+  const pricingBefore = await page.$eval('body', (b) => b.innerText);
+  ok('Bảng dự toán hiển thị đủ lợi nhuận ròng chính thức', pricingBefore.includes('26.934.000'));
+  ok('Bảng dự toán không còn chữ chưa xác minh/tạm tính', !pricingBefore.includes('benchmark retailer') && !pricingBefore.includes('Chưa biết'));
+
+  // 10) Tạo sản phẩm mới (yêu cầu đặt trước)
   await page.goto(BASE + '/cua-hang', { waitUntil: 'networkidle2' });
   await page.evaluate(() => {
     const btn = [...document.querySelectorAll('button')].find((b) => b.textContent.includes('Tạo thêm sản phẩm theo yêu cầu'));
@@ -152,22 +185,23 @@ try {
   await page.screenshot({ path: OUT + '\\shop-after-create.png' });
 
   const newCount = await page.$$eval('article[id^="product-"]', (els) => els.length);
-  ok('Số sản phẩm tăng lên 35', newCount === 35, `count=${newCount}`);
+  ok('Số sản phẩm tăng lên 33', newCount === 33, `count=${newCount}`);
 
-  // 10) Bảng dự toán tự thêm dòng
+  // 11) Bảng dự toán tự thêm dòng
   await page.goto(BASE + '/khao-sat-gia', { waitUntil: 'networkidle2' });
   const pricingAfter = await page.$eval('body', (b) => b.innerText);
   ok('Dự toán có sản phẩm mới', pricingAfter.includes('Bánh ít lá gai xứ Mường'));
   const rows = await page.$$eval('tbody tr', (els) => els.length);
-  ok('Bảng dự toán có 35 dòng', rows === 35, `rows=${rows}`);
+  ok('Bảng dự toán có 33 dòng', rows === 33, `rows=${rows}`);
   const newTotals = pricingAfter.match(/Doanh thu dự toán|LỢI NHUẬN RÒNG/);
   ok('Tổng dự toán vẫn hiển thị', Boolean(newTotals));
 
-  // 11) Admin login
+  // 12) Admin login
   await page.goto(BASE + '/admin', { waitUntil: 'networkidle2' });
   const adminText = await page.$eval('body', (b) => b.innerText);
   ok('Trang admin yêu cầu đăng nhập', adminText.includes('Trang quản trị ban tổ chức'));
-  await page.type('#admin-email', 'ban-to-chuc@huongsac.local');
+  ok('Màn hình đăng nhập không lộ hướng dẫn chạy thử', !adminText.includes('Chế độ chạy thử') && !adminText.includes('HuongSac@2026'));
+  await page.type('#admin-email', 'ban-to-chuc@truong.edu.vn');
   await page.type('#admin-password', 'HuongSac@2026');
   await page.evaluate(() => {
     const btn = [...document.querySelectorAll('button')].find((b) => b.textContent.includes('Đăng nhập'));
@@ -176,12 +210,13 @@ try {
   await new Promise((r) => setTimeout(r, 1500));
   const dash = await page.$eval('body', (b) => b.innerText);
   ok('Đăng nhập admin thành công', dash.includes('Bảng điều khiển ban tổ chức'));
+  ok('Admin không còn chữ chạy thử', !dash.includes('Chạy thử') && !dash.includes('chạy thử'));
   await page.screenshot({ path: OUT + '\\admin.png' });
 
-  // 12) Đơn hàng hiện trong admin
+  // 13) Đơn hàng hiện trong admin
   ok('Admin thấy đơn vừa đặt', dash.includes('Nguyễn Thị Lan') || dash.includes('HSXM-'));
 
-  // 13) Đổi trạng thái đơn
+  // 14) Đổi trạng thái đơn
   await page.evaluate(() => {
     const btn = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Đã xác nhận');
     btn?.click();
@@ -190,23 +225,22 @@ try {
   const afterStatus = await page.$eval('body', (b) => b.innerText);
   ok('Đổi trạng thái đơn hoạt động', afterStatus.includes('Đã xác nhận'));
 
-  // 14) Tab sản phẩm + sửa giá
+  // 15) Tab sản phẩm + sửa giá
   await page.evaluate(() => {
     const btn = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Sản phẩm');
     btn?.click();
   });
   await new Promise((r) => setTimeout(r, 800));
   const prodTab = await page.$eval('body', (b) => b.innerText);
-  // Tiêu đề cột được CSS viết hoa (text-transform) nên so sánh không phân biệt hoa thường
   const prodTabLower = prodTab.toLowerCase();
   const adminRows = await page.$$eval('table tbody tr', (els) => els.length);
   ok(
     'Tab sản phẩm mở',
-    prodTabLower.includes('trạng thái') && prodTabLower.includes('thao tác') && adminRows >= 34,
+    prodTabLower.includes('trạng thái') && prodTabLower.includes('thao tác') && adminRows >= 32,
     `rows=${adminRows}`,
   );
 
-  // 15) Tab cấu hình
+  // 16) Tab cấu hình
   await page.evaluate(() => {
     const btn = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Cấu hình');
     btn?.click();
@@ -215,7 +249,7 @@ try {
   const cfg = await page.$eval('body', (b) => b.innerText);
   ok('Tab cấu hình mở', cfg.includes('Chi phí vận chuyển'));
 
-  // 16) Tab báo cáo
+  // 17) Tab báo cáo
   await page.evaluate(() => {
     const btn = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Báo cáo');
     btn?.click();
@@ -224,7 +258,7 @@ try {
   const report = await page.$eval('body', (b) => b.innerText);
   ok('Tab báo cáo mở', report.includes('Doanh thu thực tế'));
 
-  // 17) Mobile render
+  // 18) Mobile render
   await page.setViewport({ width: 360, height: 780 });
   await page.goto(BASE + '/cua-hang', { waitUntil: 'networkidle2' });
   await page.screenshot({ path: OUT + '\\shop-mobile.png' });

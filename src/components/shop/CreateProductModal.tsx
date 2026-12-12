@@ -299,7 +299,7 @@ export function CreateProductModal({
               />
             ) : (
               <div className="flex min-w-0 items-end pb-2 text-xs leading-relaxed text-ink/60">
-                Nhóm chuẩn giúp khách lọc nhanh theo 5 khu vực sản phẩm.
+                Nhóm chuẩn giúp khách lọc nhanh theo 4 nhóm sản phẩm chính.
               </div>
             )}
           </div>
@@ -671,7 +671,7 @@ export function CreateProductModal({
             onChange={(v) => update('commitment', v)}
             error={errors.find((e) => e.includes('cam kết'))}
           >
-            Thông tin cung cấp là đúng sự thật; ban tổ chức có quyền kiểm tra, chỉnh sửa giá/giá và ẩn sản phẩm
+            Thông tin cung cấp là đúng sự thật; ban tổ chức có quyền kiểm tra, chỉnh sửa thông tin, mức giá và ẩn sản phẩm
             nếu phát hiện sai lệch.
           </CheckboxField>
 

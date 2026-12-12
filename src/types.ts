@@ -35,16 +35,6 @@ export interface RequesterInfo {
   inviteCode?: string;
 }
 
-export interface PriceSource {
-  seller: string;
-  url: string;
-  observedAt: string;
-  packPrice: number;
-  packSize: string;
-  listPrice?: number;
-  stockNote?: string;
-}
-
 export interface Product {
   id: string;
   slug: string;
@@ -59,9 +49,9 @@ export interface Product {
   ethnicities: string[];
   /** Mô tả ảnh (alt) – tiếng Việt */
   imageAlt: string;
-  /** Ảnh thật do admin tải lên; rỗng = dùng ảnh minh họa SVG */
+  /** Ảnh thật do ban tổ chức tải lên; rỗng = dùng ảnh minh họa SVG */
   imageUrl: string;
-  /** Market where the reference price was observed, not product provenance */
+  /** Điểm khảo sát giá tham chiếu tại chợ địa phương */
   marketLocation?: string;
   /** Lý do giá hội chợ thấp hơn giá chợ, nếu có */
   lyDoReHon?: string[];
@@ -79,8 +69,6 @@ export interface Product {
   marketMax: number;
   importPrice: number;
   costKnown?: boolean;
-  priceSources?: PriceSource[];
-  benchmarkNote?: string;
   price: number;
   /** Số lượng dự kiến nhập về */
   stock: number;
@@ -105,7 +93,7 @@ export interface ProductDraft {
   commune: string;
   ethnicities: string[];
   imageUrl: string;
-  /** Market where the reference price was observed, not product provenance */
+  /** Điểm khảo sát giá tham chiếu tại chợ địa phương */
   marketLocation?: string;
   imageAlt: string;
   description: string;
@@ -160,7 +148,7 @@ export interface OrderItem {
   qty: number;
   importPrice: number;
   imageUrl: string;
-  /** Market where the reference price was observed, not product provenance */
+  /** Điểm khảo sát giá tham chiếu tại chợ địa phương */
   marketLocation?: string;
 }
 

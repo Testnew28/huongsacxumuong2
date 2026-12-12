@@ -7,7 +7,6 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { StiltHouseMark } from '@/components/ui/Motif';
-import { backendMode } from '@/lib/repo';
 
 export function AdminLogin() {
   usePageMeta('Đăng nhập quản trị | Hương Sắc Xứ Mường');
@@ -45,13 +44,6 @@ export function AdminLogin() {
         </div>
 
         <form onSubmit={handleSubmit} className="menu-panel rounded-xl2 border border-wood-300/40 bg-rice p-5 shadow-float sm:p-6">
-          {backendMode === 'local' && (
-            <div className="mb-4 rounded-xl border border-honey-300/80 bg-honey-100/70 p-3 text-xs leading-relaxed text-honey-800 shadow-sm">
-              <strong>Chế độ chạy thử:</strong> chưa cấu hình Supabase nên dữ liệu chỉ lưu trên trình duyệt này. Mật
-              khẩu mặc định lấy từ <code>VITE_LOCAL_ADMIN_PASSWORD</code> (mặc định <code>HuongSac@2026</code>).
-            </div>
-          )}
-
           <label htmlFor="admin-email" className="block text-sm font-semibold text-forest-900">
             Email quản trị
           </label>
@@ -89,9 +81,7 @@ export function AdminLogin() {
           </Button>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <Badge tone={backendMode === 'supabase' ? 'forest' : 'honey'}>
-              {backendMode === 'supabase' ? 'Supabase Auth' : 'Chạy thử cục bộ'}
-            </Badge>
+            <Badge tone="forest">Ban tổ chức Hội chợ</Badge>
             <button type="button" onClick={() => navigate('/')} className="inline-flex min-h-[44px] items-center rounded-lg px-2 font-semibold text-forest-700 transition-colors duration-200 hover:bg-forest-50 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-600/40 focus-visible:ring-offset-2 focus-visible:ring-offset-rice">
               Về trang khách
             </button>
@@ -99,8 +89,8 @@ export function AdminLogin() {
         </form>
 
         <p className="mt-4 text-balance text-center text-[11px] leading-relaxed text-ink/55">
-          Tài khoản quản trị đầu tiên được tạo trong Supabase (xem docs/TRIEN-KHAI.md). Chỉ cấp quyền cho thành viên
-          ban tổ chức.
+          Khu vực quản trị dành riêng cho Ban tổ chức Hội chợ Dinh dưỡng – Trường PT DTNT THPT Hòa Bình. Vui lòng đăng
+          xuất sau khi sử dụng trên thiết bị dùng chung.
         </p>
       </div>
     </div>

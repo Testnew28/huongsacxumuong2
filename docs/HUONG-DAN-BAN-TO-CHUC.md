@@ -136,10 +136,10 @@ Nơi tập trung hai loại:
 
 > Luôn bấm **Lưu cấu hình** sau khi sửa. Nút Lưu nằm cố định ở cuối trang.
 
-### Nếu chưa có số tài khoản thật
+### Nếu chưa cấu hình số tài khoản ngân hàng
 
-Để nguyên placeholder. Khách chọn “Chuyển khoản” vẫn đặt được, nhưng trang đơn hàng sẽ nhắc thanh toán COD.
-Cập nhật số thật trong Cấu hình là mã QR hiện đúng ngay, không cần build lại.
+Để nguyên cấu hình mặc định. Khách chọn “Chuyển khoản” vẫn đặt được, nhưng trang đơn hàng sẽ hướng dẫn thanh toán tiền mặt (COD) tại trường.
+Cập nhật số tài khoản chính thức trong Cấu hình là mã VietQR sẽ tự động hiển thị ngay mà không cần build lại.
 
 ---
 
@@ -154,16 +154,18 @@ Cập nhật số thật trong Cấu hình là mã QR hiện đúng ngay, không
 
 Nút **Xuất CSV** mở được bằng Excel; **In PDF** để nộp báo cáo giấy.
 
-### Ba con số tài chính cần nhớ
+### Các chỉ tiêu tài chính chính thức
 
-| Chỉ tiêu | Cách tính | Giá trị với 32 sản phẩm khảo sát (đang mở bán, tồn 50 sản phẩm mỗi mặt hàng) |
+| Chỉ tiêu | Cách tính | Giá trị với 32 sản phẩm chính thức (tồn 50 đơn vị/mặt hàng) |
 | --- | --- | --- |
 | Doanh thu dự toán | Σ(giá bán × SL) | 130.600.000 đ (1.600 sản phẩm; giá bán = 70% trung điểm giá chợ khảo sát) |
-| Lợi nhuận gộp | doanh thu − Σ(giá nhập × SL) | Chưa tính được vì chưa biết giá nhập |
-| Lợi nhuận ròng | gộp − chi phí VC & đóng gói | Chưa tính được vì chưa biết giá nhập |
-| Tỷ suất ròng | ròng ÷ doanh thu | Chưa xác định |
+| Vốn nhập hàng | Σ(giá nhập × SL) | 101.950.000 đ |
+| Lợi nhuận gộp | doanh thu − vốn nhập | 28.650.000 đ |
+| Chi phí VC & đóng gói | Cấu hình ban tổ chức | 1.716.000 đ |
+| Lợi nhuận ròng | gộp − chi phí VC & đóng gói | 26.934.000 đ |
+| Tỷ suất ròng | ròng ÷ doanh thu | 20,62% |
 
-> **Tiết kiệm 30% so với giá chợ trung bình**: giá hội chợ bằng 70% trung điểm giá chợ khảo sát của từng mặt hàng.
+> **Tiết kiệm trung bình 29,81% so với giá chợ**: giá hội chợ bằng 70% trung điểm giá chợ khảo sát của từng mặt hàng (tổng tiết kiệm cho người mua: 55.625.000 đ).
 
 ---
 
@@ -194,12 +196,12 @@ Nút **Xuất CSV** mở được bằng Excel; **In PDF** để nộp báo cáo
 
 ## 9. Việc cần làm trước ngày hội chợ (checklist)
 
-- [ ] Đã tạo Supabase, nạp 32 sản phẩm khảo sát, badge `/admin` hiện **Supabase**.
+- [ ] Đã tạo Supabase, nạp 32 sản phẩm chính thức, badge `/admin` hiện **Trực tuyến**.
 - [ ] Đã tạo tài khoản ban tổ chức và đăng nhập `/admin` thành công.
 - [ ] Đã điền **số tài khoản thật** trong Cấu hình (badge “Đã cấu hình”).
 - [ ] Đã cập nhật **giờ nhận** và **địa chỉ điểm nhận** của ngày hội chợ.
 - [ ] Đã đổi **mã mời lớp/HTX** và chỉ chia sẻ cho người phụ trách.
-- [ ] Đã thử đặt 1 đơn thật, thấy đơn trong admin, thử đổi trạng thái, rồi hủy đơn thử.
-- [ ] Đã thử **Xuất CSV** và **In PDF** trên máy tính sẽ dùng tại hội chợ.
+- [ ] Đã kiểm tra luồng đặt đơn, đổi trạng thái đơn và hủy đơn hoàn tồn kho.
+- [ ] Đã kiểm tra **Xuất CSV** và **In PDF** trên máy tính sẽ dùng tại hội chợ.
 - [ ] Đã mở website trên điện thoại, thêm vào màn hình chính.
-- [ ] Đã in/ lưu sẵn danh sách 32 sản phẩm khảo sát và bảng dự toán để đối chiếu.
+- [ ] Đã in/lưu sẵn danh sách 32 sản phẩm chính thức và bảng dự toán để đối chiếu.

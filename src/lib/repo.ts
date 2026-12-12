@@ -34,7 +34,7 @@ import { dataUrlToBlob } from './image';
 
 // ============================================================
 // LỚP TRUY CẬP DỮ LIỆU
-// Tự chọn Supabase (CSDL thật) hoặc localStorage (chạy thử 1 máy).
+// Tự chọn Supabase (đồng bộ trực tuyến) hoặc localStorage (lưu trữ trên thiết bị).
 // Mọi phép tính tiền đều nằm ở server (RPC) hoặc được tính lại ở đây,
 // KHÔNG tin số tiền do trình duyệt gửi lên.
 // ============================================================
@@ -67,22 +67,22 @@ function num(v: unknown): number {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function rowToProduct(r: any): Product {
+  const seed = SEED_PRODUCTS.find((product) => product.id === String(r.id));
   return {
     id: String(r.id),
-    costKnown: SEED_PRODUCTS.find((product) => product.id === String(r.id))?.costKnown ?? true,
-    priceSources: SEED_PRODUCTS.find((p) => p.id === String(r.id))?.priceSources,
-    benchmarkNote: SEED_PRODUCTS.find((p) => p.id === String(r.id))?.benchmarkNote,
+    costKnown: typeof r.cost_known === 'boolean' ? r.cost_known : (seed?.costKnown ?? true),
     slug: r.slug || '',
     name: r.name || '',
     categoryId: r.category_id || 'khac',
     categoryName: r.category_name || undefined,
-    district: r.district || '',
-    commune: r.commune || '',
-    ethnicities: Array.isArray(r.ethnicities) ? r.ethnicities : [],
+    district: r.district || seed?.district || '',
+    commune: r.commune || seed?.commune || '',
+    ethnicities: Array.isArray(r.ethnicities) && r.ethnicities.length > 0 ? r.ethnicities : (seed?.ethnicities ?? []),
     imageAlt: r.image_alt || '',
     imageUrl: r.image_url || '',
     marketLocation: r.market_location || SEED_PRODUCTS.find((product) => product.id === String(r.id))?.marketLocation || '',
     description: r.description || '',
+    lyDoReHon: SEED_PRODUCTS.find((product) => product.id === String(r.id))?.lyDoReHon,
     nutrition: r.nutrition || '',
     safety: r.safety || '',
     storage: r.storage || '',
@@ -670,6 +670,6 @@ export async function setProductStatus(id: string, status: Product['status']): P
 }
 
 export const BACKEND_LABEL: Record<BackendMode, string> = {
-  supabase: 'Supabase (CSDL thật)',
-  local: 'Chạy thử trên thiết bị này',
+  supabase: 'Hệ thống trực tuyến',
+  local: 'Lưu trữ trên thiết bị',
 };

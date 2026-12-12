@@ -38,7 +38,7 @@ const html = `<!doctype html>
   <div class="glow"></div><div class="glow2"></div>
   <div class="kicker">Hội chợ Dinh dưỡng · Hòa Bình</div>
   <h1>Hương Sắc<br/><span>Xứ Mường</span></h1>
-  <p>34 sản vật nội địa Hòa Bình – cam Cao Phong, bưởi đỏ Tân Lạc, mật ong Đà Bắc, gạo nếp nương Mai Châu.</p>
+  <p>32 sản vật nội địa Hòa Bình – cam Cao Phong, bưởi đỏ Tân Lạc, mật ong Đà Bắc, gạo nếp nương Mai Châu.</p>
   <div class="chips">
     <span class="chip">Đặt online</span>
     <span class="chip">Giá minh bạch</span>
